@@ -22,7 +22,8 @@ erlang/
 │   └── algorithms/        # Algoritmos puros (Fase 1)
 │       ├── naive_sort/    # 05_Naive_Sort
 │       ├── data_structures_basics/    # 06_Data_Structures_Basics
-│       └── data_structures_advanced/  # 07_Data_Structures_Advanced
+│       ├── data_structures_advanced/  # 07_Data_Structures_Advanced
+│       └── efficient_sort/            # 08_Efficient_Sort
 ```
 
 ---
@@ -58,6 +59,30 @@ rebar3 --version
 
 ---
 
+## ▶️ Comenzar / Getting Started
+
+```bash
+# Hello, World!
+cd core/foundations/helloworld && erlc hello_world.erl && erl -noshell -s hello_world main -s init stop
+
+# Numbers Tests
+cd core/foundations/numbers && rebar3 eunit
+
+# Naive Sort Tests
+cd core/algorithms/naive_sort && rebar3 eunit
+
+# Data Structures Basics Tests
+cd core/algorithms/data_structures_basics && rebar3 eunit
+
+# Data Structures Advanced Tests
+cd core/algorithms/data_structures_advanced && rebar3 eunit
+
+# Efficient Sort Tests
+cd core/algorithms/efficient_sort && rebar3 compile && rebar3 eunit
+```
+
+---
+
 ## 📋 Proyectos implementados
 
 | # | Proyecto | Enfoques | Testing |
@@ -69,6 +94,7 @@ rebar3 --version
 | [05](core/algorithms/naive_sort/) | Naive Sort | Selection, Bubble e Insertion Sort | EUnit (21 tests) |
 | [06](core/algorithms/data_structures_basics/) | Data Structures Basics | `Node`, lista enlazada, pila y cola sobre celdas enlazadas inmutables | EUnit (23 tests) |
 | [07](core/algorithms/data_structures_advanced/) | Data Structures Advanced | `tree_node`, BST (`binary_tree`) y grafo (`graph`) con registro canónico enlazado | EUnit (24 tests) |
+| [08](core/algorithms/efficient_sort/) | Efficient Sort | Quick, merge, heap y árbol rojo-negro (LLRB) sobre listas inmutables | EUnit (73 tests) |
 
 ---
 

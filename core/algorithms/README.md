@@ -27,13 +27,21 @@ erlang/core/algorithms/
 │   ├── test/
 │   │   └── data_structures_basics_test.erl
 │   └── README.md
-└── data_structures_advanced/         # 07_Data_Structures_Advanced
+├── data_structures_advanced/         # 07_Data_Structures_Advanced
+│   ├── rebar.config
+│   ├── src/
+│   │   ├── data_structures_advanced.erl
+│   │   └── data_structures_advanced.app.src
+│   ├── test/
+│   │   └── data_structures_advanced_test.erl
+│   └── README.md
+└── efficient_sort/                   # 08_Efficient_Sort
     ├── rebar.config
     ├── src/
-    │   ├── data_structures_advanced.erl
-    │   └── data_structures_advanced.app.src
+    │   ├── efficient_sort.erl
+    │   └── efficient_sort.app.src
     ├── test/
-    │   └── data_structures_advanced_test.erl
+    │   └── efficient_sort_test.erl
     └── README.md
 ```
 
@@ -46,6 +54,7 @@ erlang/core/algorithms/
 | [05](naive_sort/) | Naive Sort | Selection, Bubble e Insertion Sort ($O(n^2)$) | `rebar3`, EUnit | 21 |
 | [06](data_structures_basics/) | Data Structures Basics | `Node`, lista enlazada, pila y cola sobre celdas enlazadas inmutables | `rebar3`, EUnit | 23 |
 | [07](data_structures_advanced/) | Data Structures Advanced | `tree_node`, árbol binario de búsqueda (BST) y grafo dirigido con registro enlazado canónico | `rebar3`, EUnit | 24 |
+| [08](efficient_sort/) | Efficient Sort | Quick, merge, heap y árbol rojo-negro (LLRB) sobre listas inmutables; max-heap plano sobre `array` de OTP | `rebar3`, EUnit | 73 |
 
 ---
 
@@ -69,7 +78,7 @@ erlang/core/algorithms/
 | **Generadores** | Funciones `*_test_()` que devuelven listas de tests con nombre |
 | **Recursión** | Sustituye a los bucles; la BEAM garantiza TCO |
 | **Inmutabilidad** | Ninguna función muta la lista recibida: devuelven una lista nueva |
-| **Indicador de fallo** | En `naive_sort` no aplica: `list()` no admite entradas nulas. En `data_structures_basics` es `-1` en las operaciones que devuelven un entero y el átomo `empty` en la tupla cuando no hay estructura que devolver |
+| **Indicador de fallo** | En `naive_sort` no aplica: `list()` no admite entradas nulas. En `data_structures_basics` es `-1` en las operaciones que devuelven un entero y el átomo `empty` en la tupla cuando no hay estructura que devolver. En `efficient_sort` es `undefined` (ausente) frente a `[]` (presente y vacía) en las cuatro ordenaciones y en la superficie de prueba del heap / `undefined` (absent) versus `[]` (present and empty) in the four sorts and the heap test surface |
 
 ---
 
@@ -86,6 +95,10 @@ rebar3 compile && rebar3 eunit
 
 # Data Structures Advanced Tests
 cd ../data_structures_advanced
+rebar3 compile && rebar3 eunit
+
+# Efficient Sort Tests
+cd ../efficient_sort
 rebar3 compile && rebar3 eunit
 ```
 

@@ -1,23 +1,9 @@
-%%%-------------------------------------------------------------------
-%%% @doc Modulo 08: ordenacion eficiente (quick, merge, heap y arbol
-%%% rojo-negro) en Erlang.
-%%%
-%%% Contrato: las cuatro ordenaciones reciben `[integer()] | undefined` y
-%%% devuelven una lista nueva; `undefined` es la secuencia ausente y `[]` la
-%%% presente y vacia, de modo que se distinguen. Erlang no muta, asi que solo
-%%% se verifica contenido.
-%%%
-%%% Superficie de prueba (Via B, no es API de dominio): `heap_build/1` y
-%%% `sift_down/3` inspeccionan el heap plano, y `rb_empty/0`, `rb_insert/2`,
-%%% `rb_to_sequence/1` y `rb_snapshot/1` el arbol LLRB.
-%%%
-%%% Coste del heap: el almacenamiento plano es el modulo `array` de OTP, con
-%%% lecturas y escrituras O(log n), asi que un intercambio cuesta O(log n), un
-%%% descenso O(log^2 n) y construir o extraer todo O(n log^2 n). Es el coste
-%%% real de la adaptacion persistente; no se le atribuyen las cotas del array
-%%% mutable de la especificacion.
-%%% @end
-%%%-------------------------------------------------------------------
+%% Ordenacion eficiente (quick, merge, heap y arbol rojo-negro) en Erlang.
+%% El contrato, la superficie de prueba y los costes estan en el README; aqui
+%% solo queda lo propio de Erlang: `undefined` es la ausencia, las listas son
+%% inmutables y el heap plano usa el modulo `array` de OTP, con acceso O(log n),
+%% asi que su coste real es O(n log^2 n).
+
 -module(efficient_sort).
 
 -export([
@@ -129,7 +115,7 @@ sift_impl(Storage, N, Root) ->
         false -> sift_impl(swap(Storage, Root, Largest), N, Largest)
     end.
 
-%% @doc Restaura la propiedad de max-heap en las N primeras posiciones desde
+%% Restaura la propiedad de max-heap en las N primeras posiciones desde
 %% Root y devuelve una lista nueva. Devuelve `undefined` sin tocar la secuencia
 %% si la entrada es ausencia o si las cotas son invalidas (`N < 0`,
 %% `N > length(Arr)`, `Root < 0` o `Root >= N`).
@@ -150,7 +136,7 @@ sift_down(Arr, N, Root) when
 sift_down(_Arr, _N, _Root) ->
     undefined.
 
-%% @doc Construye un max-heap bottom-up, de `div(N, 2) - 1` hasta 0. Una
+%% Construye un max-heap bottom-up, de `div(N, 2) - 1` hasta 0. Una
 %% secuencia de longitud menor o igual a 1 ya es un heap valido.
 -spec heap_build([integer()] | undefined) -> [integer()] | undefined.
 heap_build(undefined) ->
@@ -199,7 +185,7 @@ heap_sort(List) ->
 rb_empty() ->
     undefined.
 
-%% @doc Insercion completa: repara el arbol por el camino recorrido y pinta la
+%% Insercion completa: repara el arbol por el camino recorrido y pinta la
 %% raiz de negro. Un duplicado solo incrementa el contador del nodo.
 -spec rb_insert(rb_tree(), integer()) -> rb_tree().
 rb_insert(Tree, Value) ->
@@ -352,7 +338,7 @@ flip_colors(
 recolor(#rb_node{color = Color} = Node) ->
     Node#rb_node{color = opposite(Color)}.
 
-%% @doc Emite las claves en orden, cada una repetida `count` veces; O(n).
+%% Emite las claves en orden, cada una repetida `count` veces; O(n).
 -spec rb_to_sequence(rb_tree()) -> [integer()].
 rb_to_sequence(Tree) ->
     emit(Tree, []).
@@ -362,7 +348,7 @@ emit(undefined, Acc) ->
 emit(#rb_node{key = Key, count = Count, left = Left, right = Right}, Acc) ->
     emit(Left, lists:duplicate(Count, Key) ++ emit(Right, Acc)).
 
-%% @doc Vista de solo lectura de la raiz y sus descendientes.
+%% Vista de solo lectura de la raiz y sus descendientes.
 -spec rb_snapshot(rb_tree()) -> rb_snapshot().
 rb_snapshot(undefined) ->
     nil;
